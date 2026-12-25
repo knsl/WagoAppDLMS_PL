@@ -1,0 +1,3778 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP21 Patch 5" creationDateTime="2026-12-25T19:42:18.6364428" />
+  <contentHeader name="DLMS_iskra_KN_2026_04_23.project" modificationDateTime="2026-04-23T13:48:00.1053648">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Device">
+        <resource name="Application">
+          <task name="MainTask" interval="PT0.05S" priority="15">
+            <pouInstance name="TEST_PRG" typeName="">
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+              </documentation>
+            </pouInstance>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/tasksettings" handleUnknown="implementation">
+                <TaskSettings KindOfTask="Cyclic" Interval="t#50ms" IntervalUnit="ms" WithinSPSTimeSlicing="true">
+                  <Watchdog Enabled="false" TimeUnit="ms" Sensitivity="1" />
+                </TaskSettings>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>72b5cee4-d4fb-4195-9933-f0d591db464f</ObjectId>
+              </data>
+            </addData>
+          </task>
+          <globalVars name="Constants" constant="true">
+            <variable name="CRC_INIT_VAUE">
+              <type>
+                <WORD />
+              </type>
+              <initialValue>
+                <simpleValue value="16#FFFF" />
+              </initialValue>
+            </variable>
+            <variable name="CRC_TABLE">
+              <type>
+                <array>
+                  <dimension lower="0" upper="255" />
+                  <baseType>
+                    <WORD />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="16#0" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1189" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2312" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#329B" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4624" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#57AD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6536" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#74BF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8C48" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9DC1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AF5A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BED3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CA6C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DBE5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E97E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F8F7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1081" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#108" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3393" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#221A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#56A5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#472C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#75B7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#643E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9CC9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8D40" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BFDB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AE52" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DAED" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CB64" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F9FF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E876" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2102" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#308B" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#210" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1399" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6726" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#76AF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4434" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#55BD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AD4A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BCC3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8E58" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9FD1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#EB6E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FAE7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C87C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D9F5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3183" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#200A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1291" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#318" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#77A7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#662E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#54B5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#453C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BDCB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AC42" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9ED9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8F50" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FBEF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#EA66" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D8FD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C974" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4204" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#538D" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6116" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#709F" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#420" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#15A9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2732" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#36BB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CE4C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DFC5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#ED5E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FCD7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8868" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#99E1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AB7A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BAF3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5285" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#430C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7197" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#601E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#14A1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#528" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#37B3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#263A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DECD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CF44" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FDDF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#EC56" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#98E9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8960" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BBFB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#AA72" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6306" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#728F" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4014" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#519D" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2522" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#34AB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#630" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#17B9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#EF4E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FEC7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CC5C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DDD5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A96A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B8E3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8A78" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9BF1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7387" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#620E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5095" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#411C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#35A3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#242A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#16B1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#738" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FFCF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#EE46" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DCDD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#CD54" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B9EB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A862" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9AF9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8B70" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8408" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9581" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A71A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B693" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C22C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D3A5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E13E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F0B7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#840" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#19C9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2B52" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3ADB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4E64" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5FED" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6D76" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7CFF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9489" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8500" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B79B" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A612" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D2AD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C324" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F1BF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E036" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#18C1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#948" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3BD3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2A5A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5EE5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4F6C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7DF7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6C7E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A50A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B483" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8618" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9791" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E32E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F2A7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C03C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D1B5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2942" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#38CB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A50" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1BD9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6F66" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7EEF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4C74" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5DFD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B58B" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A402" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#9699" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8710" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F3AF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E226" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D0BD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C134" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#39C3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#284A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1AD1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B58" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7FE7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6E6E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5CF5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4D7C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C60C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D785" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E51E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F497" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8028" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#91A1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A33A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B2B3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4A44" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5BCD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6956" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#78DF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C60" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1DE9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2F72" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3EFB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D68D" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C704" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F59F" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E416" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#90A9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8120" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B3BB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A232" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#5AC5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4B4C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#79D7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#685E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1CE1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D68" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3FF3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2E7A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E70E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F687" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C41C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D595" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A12A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B0A3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8238" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#93B1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6B46" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7ACF" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#4854" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#59DD" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2D62" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3CEB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E70" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1FF9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F78F" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#E606" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#D49D" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#C514" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#B1AB" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#A022" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#92B9" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#8330" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#7BC7" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#6A4E" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#58D5" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#495C" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#3DE3" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#2C6A" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#1EF1" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#F78" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+            </variable>
+            <variable name="TIMEOUT_STEP">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="6" />
+              </initialValue>
+            </variable>
+            <variable name="MAX_REQUEST_SIZE">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="100" />
+              </initialValue>
+            </variable>
+            <variable name="MAX_RESPONSE_SIZE">
+              <type>
+                <UINT />
+              </type>
+              <initialValue>
+                <simpleValue value="100" />
+              </initialValue>
+            </variable>
+            <variable name="SEQUENCE_NUMBERS">
+              <type>
+                <array>
+                  <dimension lower="0" upper="7" />
+                  <baseType>
+                    <BYTE />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="16#32" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#54" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#76" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#98" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#BA" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#DC" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#FE" />
+                  </value>
+                  <value>
+                    <simpleValue value="16#10" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+            </variable>
+            <variable name="INIT_REQUEST">
+              <type>
+                <derived name="typRequest" />
+              </type>
+              <initialValue>
+                <structValue>
+                  <value member="aRequest">
+                    <arrayValue>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#23" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#93" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#74" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                    </arrayValue>
+                  </value>
+                  <value member="uiSize">
+                    <simpleValue value="16#A" />
+                  </value>
+                </structValue>
+              </initialValue>
+            </variable>
+            <variable name="PASSWORD_REQUEST">
+              <type>
+                <derived name="typRequest" />
+              </type>
+              <initialValue>
+                <structValue>
+                  <value member="aRequest">
+                    <arrayValue>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#45" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#23" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#10" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#FB" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7F" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#E6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#E6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#60" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#36" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#9" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#60" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#85" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#74" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#5" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8A" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#80" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8B" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#60" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#85" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#74" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#5" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#AC" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#80" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#31" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#32" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#33" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#34" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#35" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#36" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#37" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#38" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#BE" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#10" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#4" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#5F" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1F" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#4" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#62" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#5D" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#FF" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#FF" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#92" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#4A" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                    </arrayValue>
+                  </value>
+                  <value member="uiSize">
+                    <simpleValue value="71" />
+                  </value>
+                </structValue>
+              </initialValue>
+            </variable>
+            <variable name="GET_DATA_REQUEST">
+              <type>
+                <derived name="typRequest" />
+              </type>
+              <initialValue>
+                <structValue>
+                  <value member="aRequest">
+                    <arrayValue>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1A" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#23" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#32" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#75" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#62" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#E6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#E6" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#C0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#C1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#1" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#FF" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#9A" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#24" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                    </arrayValue>
+                  </value>
+                  <value member="uiSize">
+                    <simpleValue value="28" />
+                  </value>
+                </structValue>
+              </initialValue>
+            </variable>
+            <variable name="LOGOUT_REQUEST">
+              <type>
+                <derived name="typRequest" />
+              </type>
+              <initialValue>
+                <structValue>
+                  <value member="aRequest">
+                    <arrayValue>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#A0" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#8" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#23" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#3" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#53" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#32" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#B2" />
+                      </value>
+                      <value>
+                        <simpleValue value="16#7E" />
+                      </value>
+                    </arrayValue>
+                  </value>
+                  <value member="uiSize">
+                    <simpleValue value="16#A" />
+                  </value>
+                </structValue>
+              </initialValue>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>cd010727-6df8-4490-89ed-bb543038b62e</ObjectId>
+              </data>
+            </addData>
+          </globalVars>
+          <globalVars name="GVL">
+            <variable name="aObisCodes">
+              <type>
+                <array>
+                  <dimension lower="0" upper="20" />
+                  <baseType>
+                    <string />
+                  </baseType>
+                </array>
+              </type>
+              <initialValue>
+                <arrayValue>
+                  <value>
+                    <simpleValue value="'1.0.1.2.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.1.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.1.8.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.2.2.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.2.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.2.8.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.3.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.3.8.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.4.8.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.4.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.84.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.14.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.31.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.32.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.51.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.52.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.71.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.72.7.0.255'" />
+                  </value>
+                  <value>
+                    <simpleValue value="'1.0.91.7.0.255'" />
+                  </value>
+                </arrayValue>
+              </initialValue>
+            </variable>
+            <variable name="dwActivePowerExport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwActivePowerImport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="wCosFi">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="wFreq">
+              <type>
+                <WORD />
+              </type>
+            </variable>
+            <variable name="dwI0">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwIL1">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwIL2">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwIL3">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwPmaxExport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwPmaxImport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwReactivePowerExport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwReactivePowerImport">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwUL1">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwUL2">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="dwUL3">
+              <type>
+                <DWORD />
+              </type>
+            </variable>
+            <variable name="lwActiveEnergyExport">
+              <type>
+                <LWORD />
+              </type>
+            </variable>
+            <variable name="lwActiveEnergyImport">
+              <type>
+                <LWORD />
+              </type>
+            </variable>
+            <variable name="lwReactiveEnergyExport">
+              <type>
+                <LWORD />
+              </type>
+            </variable>
+            <variable name="lwReactiveEnergyImport">
+              <type>
+                <LWORD />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                <Attributes>
+                  <Attribute Name="qualified_only" Value="" />
+                </Attributes>
+              </data>
+              <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                <ObjectId>3fd544c5-90ec-4537-ba48-b5766b81ca0d</ObjectId>
+              </data>
+            </addData>
+          </globalVars>
+          <addData>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="typRequest">
+                <baseType>
+                  <struct>
+                    <variable name="aRequest">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="uiSize">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ada2431e-604b-4a83-9e94-38df1f1b5f1c</ObjectId>
+                  </data>
+                </addData>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="typValue">
+                <baseType>
+                  <struct>
+                    <variable name="eType">
+                      <type>
+                        <derived name="eDataType" />
+                      </type>
+                    </variable>
+                    <variable name="wVal">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                    <variable name="dwVal">
+                      <type>
+                        <DWORD />
+                      </type>
+                    </variable>
+                    <variable name="lwVal">
+                      <type>
+                        <LWORD />
+                      </type>
+                    </variable>
+                    <variable name="dtLastUpdated">
+                      <type>
+                        <DT />
+                      </type>
+                    </variable>
+                    <variable name="sOBIS">
+                      <type>
+                        <string />
+                      </type>
+                    </variable>
+                  </struct>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6939bed5-5e21-4511-b227-86e1ce141d0f</ObjectId>
+                  </data>
+                </addData>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/datatype" handleUnknown="implementation">
+              <dataType name="eDataType">
+                <baseType>
+                  <enum>
+                    <values>
+                      <value name="TYP_WORD" value="0" />
+                      <value name="TYP_DWORD" value="1" />
+                      <value name="TYP_LWORD" value="2" />
+                    </values>
+                  </enum>
+                </baseType>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
+                    <Attributes>
+                      <Attribute Name="qualified_only" Value="" />
+                      <Attribute Name="strict" Value="" />
+                    </Attributes>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ecd25a4a-864f-46a9-9173-fe710ffa048b</ObjectId>
+                  </data>
+                </addData>
+              </dataType>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="fbDlmsEasy" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="I_Port">
+                      <type>
+                        <derived name="WagoAppCom.WagoTypesCom.I_WagoSysComBase" />
+                      </type>
+                    </variable>
+                    <variable name="xOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="1" />
+                      </initialValue>
+                    </variable>
+                    <variable name="bAddress">
+                      <type>
+                        <BYTE />
+                      </type>
+                    </variable>
+                    <variable name="sPassword">
+                      <type>
+                        <string length="8" />
+                      </type>
+                    </variable>
+                    <variable name="udiBaudrate">
+                      <type>
+                        <UDINT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="9600" />
+                      </initialValue>
+                    </variable>
+                    <variable name="usiDataBits">
+                      <type>
+                        <USINT />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="8" />
+                      </initialValue>
+                    </variable>
+                    <variable name="eParity">
+                      <type>
+                        <derived name="WagoAppCom.WagoTypesCom.eTTYParity" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="WagoAppCom.WagoTypesCom.eTTYParity.None" />
+                      </initialValue>
+                    </variable>
+                    <variable name="eStopBits">
+                      <type>
+                        <derived name="WagoAppCom.WagoTypesCom.eTTYStopBits" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="WagoAppCom.WagoTypesCom.eTTYStopBits.One" />
+                      </initialValue>
+                    </variable>
+                    <variable name="eHandshake">
+                      <type>
+                        <derived name="WagoAppCom.WagoTypesCom.eTTYHandshake" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="WagoAppCom.WagoTypesCom.eTTYHandshake.None" />
+                      </initialValue>
+                    </variable>
+                    <variable name="ePhysical">
+                      <type>
+                        <derived name="WagoAppCom.WagoTypesCom.eTTYPhysicalLayer" />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="WagoAppCom.WagoTypesCom.eTTYPhysicalLayer.RS485_HalfDuplex" />
+                      </initialValue>
+                    </variable>
+                    <variable name="aObisCodes">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="20" />
+                          <baseType>
+                            <string />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="xDebug">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="FALSE" />
+                      </initialValue>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="xIsOpen">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="xError">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="xDLMS_timeout">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="aValues">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="30" />
+                          <baseType>
+                            <derived name="typValue" />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="debugLogger">
+                      <type>
+                        <derived name="FbLogger" />
+                      </type>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/inputassignments" handleUnknown="implementation">
+                          <InputAssignments>
+                            <InputAssignment>
+                              <Value>'WagoDLMS'</Value>
+                            </InputAssignment>
+                          </InputAssignments>
+                        </data>
+                      </addData>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">debugging</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="mySysLogChannel">
+                      <type>
+                        <derived name="FbLogChSysUdp" />
+                      </type>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/inputassignments" handleUnknown="implementation">
+                          <InputAssignments>
+                            <InputAssignment>
+                              <Value>'WAGO'</Value>
+                            </InputAssignment>
+                          </InputAssignments>
+                        </data>
+                      </addData>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> This means the local syslog server</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xIsInit">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="myComportLogger">
+                      <type>
+                        <derived name="FbComportLogger" />
+                      </type>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/inputassignments" handleUnknown="implementation">
+                          <InputAssignments>
+                            <InputAssignment>
+                              <Value>'ComLogger'</Value>
+                            </InputAssignment>
+                            <InputAssignment>
+                              <Value>(eLogChannel.IDE OR eLogChannel.SYSLOG)</Value>
+                            </InputAssignment>
+                          </InputAssignments>
+                        </data>
+                      </addData>
+                    </variable>
+                    <variable name="aUT_Requests">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="30" />
+                          <baseType>
+                            <derived name="typRequest" />
+                          </baseType>
+                        </array>
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">OBIS Requests and DLMS parameters</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="uiNumberOfRequests">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                    <variable name="bAddressCalculated">
+                      <type>
+                        <BYTE />
+                      </type>
+                    </variable>
+                    <variable name="aAddressBytes">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="1" />
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </array>
+                      </type>
+                      <initialValue>
+                        <arrayValue>
+                          <value>
+                            <simpleValue value="16#2" />
+                          </value>
+                          <value>
+                            <simpleValue value="16#23" />
+                          </value>
+                        </arrayValue>
+                      </initialValue>
+                    </variable>
+                    <variable name="SerialInterface">
+                      <type>
+                        <derived name="FbSerialInterface_cpt" />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">Serial Interface</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xTxTrigger">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="TxBuffer">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="udiTxNBytes">
+                      <type>
+                        <UDINT />
+                      </type>
+                    </variable>
+                    <variable name="RxBuffer">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_RESPONSE_SIZE" />
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="udiRxIndex">
+                      <type>
+                        <UDINT />
+                      </type>
+                    </variable>
+                    <variable name="step">
+                      <type>
+                        <UINT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">internal;</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="tempRequest">
+                      <type>
+                        <derived name="typRequest" />
+                      </type>
+                    </variable>
+                    <variable name="pDwordTemporary">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <DWORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="pLwordTemporary">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <LWORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="delay">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                    </variable>
+                    <variable name="watchdog">
+                      <type>
+                        <derived name="TON" />
+                      </type>
+                    </variable>
+                    <variable name="xInit">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="sMessage">
+                      <type>
+                        <string />
+                      </type>
+                    </variable>
+                    <variable name="counter">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">iterators</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="k">
+                      <type>
+                        <UDINT />
+                      </type>
+                    </variable>
+                    <variable name="i">
+                      <type>
+                        <INT />
+                      </type>
+                    </variable>
+                    <variable name="iObisGenerator">
+                      <type>
+                        <INT />
+                      </type>
+                    </variable>
+                    <variable name="iSequence">
+                      <type>
+                        <INT />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <actions>
+                  <action name="actSendRequest">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">TxBuffer:=ADR(tempRequest.aRequest);
+udiTxNBytes:=tempRequest.uiSize;
+xTxTrigger:=TRUE; watchdog.IN:=TRUE;
+step:=step+1;</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>7f470891-947e-49a4-a732-423e98d432db</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                  <action name="actSerialMaster">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">SerialInterface( 
+	xOpen:=xOpen , 
+	xIsOpen=&gt;xIsOpen , 
+	xError=&gt;xError , 
+	xTxTrigger:=xTxTrigger , 
+	pTxBuffer:=TxBuffer , 
+	udiTxNBytes:= udiTxNBytes, 
+	pRxBuffer:=ADR(RxBuffer) , 
+	udiRxBufferSize:=Constants.MAX_RESPONSE_SIZE , 
+	udiRxIndex:=udiRxIndex , 
+	xRxBufferFull=&gt; , 
+	xRxOverflow=&gt; , 
+	xResetStatus:= , 
+	I_Port:= I_Port, 
+	udiBaudrate:=udiBaudrate , 
+	usiDataBits:= usiDataBits, 
+	eParity:=eParity , 
+	eStopBits:=eStopBits , 
+	eHandshake:= eHandshake, 
+	ePhysical:= ePhysical);
+	</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>bad0f90d-ffe5-4a61-a1dd-d05cf0280b32</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                  <action name="actWaitForDummyResponse">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">IF NOT xTxTrigger THEN
+	IF watchdog.Q THEN
+		watchdog.IN:=FALSE;
+		xDLMS_timeout:=TRUE;
+		step:=Constants.TIMEOUT_STEP;
+	END_IF
+	counter:=0;
+	FOR k:=0 TO udiRxIndex DO
+		IF RxBuffer[k]=16#7E THEN
+			counter:=counter+1;
+		END_IF
+	END_FOR
+	IF counter=2 AND RxBuffer[udiRxIndex]=0 THEN
+		watchdog.IN:=FALSE;
+		mClearRxBuffer();
+		step:=step+1;
+	END_IF
+END_IF</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>87ea5df1-92ce-4be9-a3d8-3798d8185faa</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                  <action name="actInit">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">
+IF xDebug THEN
+	IF NOT xIsInit THEN
+		debugLogger.RegisterLogChannel(mySysLogChannel);
+	END_IF
+	myComportLogger( I_Port := I_Port );
+
+END_IF
+actCalculateAddressByte();
+
+actGenerateRequests();
+</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>6fcca8e3-e571-4dde-bbec-ef7ac45a78c9</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                  <action name="actCalculateAddressByte">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">bAddressCalculated:=SHL((bAddress+16),1);
+bAddressCalculated.0:=1;
+</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>3e487d3c-e1dc-43cf-9a6b-ff8776d61ac9</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                  <action name="actGenerateRequests">
+                    <body>
+                      <ST>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml">IF xInit THEN
+			aUT_Requests[0]:=mGetInitRequest();
+			IF xDebug THEN
+				debuglogger.writeHexDump(
+					sClassName:='DLMS' , 
+					ePriority:=wagotypeslog.eSysLogPriority.LOG_INFO , 
+					sMessage:='Init' , 
+					pData:=ADR(aUT_Requests[0].aRequest) , 
+					usiNBytes:=UINT_TO_USINT(aUT_Requests[0].uiSize ));
+			END_IF
+			uiNumberOfRequests:=uiNumberOfRequests+1;
+			aUT_Requests[1]:=mGetPasswordRequest();
+			IF xDebug THEN
+				debuglogger.writeHexDump(
+					sClassName:='DLMS' , 
+					ePriority:=wagotypeslog.eSysLogPriority.LOG_INFO , 
+					sMessage:='Pass' , 
+					pData:=ADR(aUT_Requests[1].aRequest) , 
+					usiNBytes:=UINT_TO_USINT(aUT_Requests[1].uiSize) );
+			END_IF	
+			uiNumberOfRequests:=uiNumberOfRequests+1;
+			iSequence:=0;
+			WHILE iObisGenerator&lt;20 DO
+				IF aObisCodes[iObisGenerator]&lt;&gt;'' THEN
+					aUT_Requests[uiNumberOfRequests]:=mGetObisDataRequest(sampleRequest:=Constants.GET_DATA_REQUEST,sObis:=gvl.aObisCodes[iObisGenerator] );
+				IF xDebug THEN
+					sMessage:=concat('OBIS:', gvl.aObisCodes[iObisGenerator])	;
+					debuglogger.writeHexDump(
+					sClassName:='DLMS' , 
+					ePriority:=wagotypeslog.eSysLogPriority.LOG_INFO , 
+					sMessage:=sMessage , 
+					pData:=ADR(aUT_Requests[uiNumberOfRequests].aRequest) , 
+					usiNBytes:=UINT_TO_USINT(aUT_Requests[uiNumberOfRequests].uiSize ));
+				END_IF
+					iObisGenerator:=iObisGenerator+1;
+					uiNumberOfRequests:=uiNumberOfRequests+1;
+				ELSE
+					EXIT;
+				END_IF
+			END_WHILE
+			aUT_Requests[uiNumberOfRequests]:=mGetLogOutRequest();
+			IF xDebug THEN
+				debuglogger.writeHexDump(
+					sClassName:='DLMS' , 
+					ePriority:=wagotypeslog.eSysLogPriority.LOG_INFO , 
+					sMessage:='Logout' , 
+					pData:=ADR(aUT_Requests[uiNumberOfRequests].aRequest) , 
+					usiNBytes:=UINT_TO_USINT(aUT_Requests[uiNumberOfRequests].uiSize) );
+			END_IF
+		xinit:=FALSE;
+END_IF
+		</xhtml>
+                      </ST>
+                    </body>
+                    <addData>
+                      <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                        <ObjectId>7ad986e8-caac-4c4f-9116-094ddd18f615</ObjectId>
+                      </data>
+                    </addData>
+                  </action>
+                </actions>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">actInit();
+actSerialMaster();
+IF xOpen THEN
+	CASE step OF
+		0: 
+			xDLMS_timeout:=FALSE;
+			tempRequest:=aUT_Requests[0];
+			actSendRequest();
+		1:	actWaitForDummyResponse();
+		2: 
+			tempRequest:=aUT_Requests[1];
+			actSendRequest();
+		3:	actWaitForDummyResponse();
+			i:=2;
+			iSequence:=0;
+		4: 
+			IF i&lt;uiNumberOfRequests THEN
+					tempRequest:=aUT_Requests[i];
+					actSendRequest();
+			ELSE
+				step:=6;
+			END_IF
+		5:
+			IF NOT xTxTrigger THEN
+				IF watchdog.Q THEN
+					watchdog.IN:=FALSE;
+					xDLMS_timeout:=TRUE;
+					step:=Constants.TIMEOUT_STEP;
+				END_IF
+				counter:=0;
+				FOR k:=0 TO udiRxIndex DO
+					IF RxBuffer[k]=16#7E THEN
+						counter:=counter+1;
+					END_IF
+				END_FOR
+				IF counter=2 AND RxBuffer[udiRxIndex]=0 THEN
+					aValues[i-2].sOBIS:=aObisCodes[i-2];
+					aValues[i-2].dtLastUpdated:=FuGetLocalDateAndTime();
+					IF udiRxIndex&lt;24 THEN
+						pDwordTemporary:=ADR(RxBuffer[udiRxIndex-5]);
+						aValues[i-2].wVal:=  mSwapBytesInword(pDword:=pDwordTemporary );
+						aValues[i-2].eType:=edatatype.TYP_WORD;
+						
+					ELSIF udiRxIndex=24 THEN
+						pDwordTemporary:=ADR(RxBuffer[udiRxIndex-7]);
+						aValues[i-2].dwVal:= mSwapBytesInDword(pDword:=pDwordTemporary );
+						aValues[i-2].eType:=edatatype.TYP_DWORD;
+					
+					ELSIF udiRxIndex&gt;24 THEN
+						pLwordTemporary:=ADR(RxBuffer[udiRxIndex-11]);
+						aValues[i-2].lwVal:=mSwapBytesInLword(pDword:=pLwordTemporary );
+						aValues[i-2].eType:=edatatype.TYP_LWORD;
+				
+					END_IF
+						watchdog.IN:=FALSE;
+						mClearRxBuffer();
+						i:=i+1;
+						step:=4;
+				END_IF
+			END_IF
+			
+		6: 
+			tempRequest:=mGetLogOutRequest();
+			actSendRequest();
+		7:	
+		
+			IF NOT xTxTrigger THEN
+				IF watchdog.Q THEN
+					watchdog.IN:=FALSE;
+					xDLMS_timeout:=TRUE;
+					step:=8;
+				END_IF
+				counter:=0;
+				FOR k:=0 TO udiRxIndex DO
+					IF RxBuffer[k]=16#7E THEN
+						counter:=counter+1;
+					END_IF
+				END_FOR
+				IF counter=2 AND RxBuffer[udiRxIndex]=0 THEN
+					watchdog.IN:=FALSE;
+					mClearRxBuffer();
+					step:=step+1;
+				END_IF
+			END_IF
+		8:
+			mClearRxBuffer();
+			delay.IN:=TRUE;
+			step:=step+1;
+		9:
+			IF delay.Q THEN
+				delay.IN:=FALSE;
+				step:=0;
+			END_IF	
+	END_CASE
+	
+END_IF
+
+delay(IN:= , PT:=T#3S , Q=&gt; , ET=&gt; );
+watchdog(IN:= , PT:=T#5S , Q=&gt; , ET=&gt; );
+
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mGetInitRequest" ObjectId="fef4b85d-a935-4d68-a8cb-5c032229dc82">
+                      <interface>
+                        <returnType>
+                          <derived name="typRequest" />
+                        </returnType>
+                        <localVars>
+                          <variable name="tempRequest">
+                            <type>
+                              <derived name="typRequest" />
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <UINT />
+                            </type>
+                          </variable>
+                          <variable name="aRawData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="wCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">tempRequest.uiSize:=Constants.INIT_REQUEST.uiSize;
+FOR i:=0 TO tempRequest.uiSize DO
+	tempRequest.aRequest[i]:=Constants.INIT_REQUEST.aRequest[i];
+END_FOR
+
+tempRequest.aRequest[4]:=bAddressCalculated;
+
+funGetRawFrameFromRequest(typRequest:=tempRequest,pOutPut:=ADR(aRawData) );
+wCRC:=funCRC_DLMS(pData:=ADR(aRawData) , uiDataLenght:=tempRequest.uiSize-4 );
+tempRequest.aRequest[tempRequest.uiSize-3]:=funGetMsbFromWord(wInput:= wCRC);
+tempRequest.aRequest[tempRequest.uiSize-2]:=funGetLsbFromWord(wInput:= wCRC);
+
+
+mGetInitRequest:=tempRequest;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mGetPasswordRequest" ObjectId="8d16b0a2-5d76-46d1-8d9b-48ad3113dcbd">
+                      <interface>
+                        <returnType>
+                          <derived name="typRequest" />
+                        </returnType>
+                        <localVars>
+                          <variable name="tempRequest">
+                            <type>
+                              <derived name="typRequest" />
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <UINT />
+                            </type>
+                          </variable>
+                          <variable name="aRawData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="aHeaderData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="5" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="wHeaderCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                          <variable name="wCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                          <variable name="aPasswordBytes">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <array>
+                                    <dimension lower="0" upper="7" />
+                                    <baseType>
+                                      <BYTE />
+                                    </baseType>
+                                  </array>
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">tempRequest.uiSize:=Constants.PASSWORD_REQUEST.uiSize;
+FOR i:=0 TO tempRequest.uiSize DO
+	tempRequest.aRequest[i]:=Constants.PASSWORD_REQUEST.aRequest[i];
+END_FOR
+aPasswordBytes:=adr(sPassword);
+FOR i:=42 TO 42+7 DO
+	tempRequest.aRequest[i]:=aPasswordBytes^[i-42];
+END_FOR
+
+tempRequest.aRequest[4]:=bAddressCalculated;
+FOR i:=1 TO 6 DO
+	aHeaderData[i-1]:=tempRequest.aRequest[i];
+END_FOR
+wHeaderCRC:=funCRC_DLMS(pData:=ADR(aHeaderData) , uiDataLenght:=6 );
+tempRequest.aRequest[7]:=funGetMsbFromWord(wInput:= wHeaderCRC);
+tempRequest.aRequest[8]:=funGetLsbFromWord(wInput:= wHeaderCRC);
+
+funGetRawFrameFromRequest(typRequest:=tempRequest,pOutPut:=ADR(aRawData) );
+wCRC:=funCRC_DLMS(pData:=ADR(aRawData) , uiDataLenght:=tempRequest.uiSize-4 );
+tempRequest.aRequest[tempRequest.uiSize-3]:=funGetMsbFromWord(wInput:= wCRC);
+tempRequest.aRequest[tempRequest.uiSize-2]:=funGetLsbFromWord(wInput:= wCRC);
+
+
+
+mGetPasswordRequest:=tempRequest;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mGetLogOutRequest" ObjectId="7e9dd3a3-5db7-49e3-9978-752fd6a6cfac">
+                      <interface>
+                        <returnType>
+                          <derived name="typRequest" />
+                        </returnType>
+                        <localVars>
+                          <variable name="tempRequest">
+                            <type>
+                              <derived name="typRequest" />
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <UINT />
+                            </type>
+                          </variable>
+                          <variable name="aRawData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="wCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">tempRequest.uiSize:=Constants.LOGOUT_REQUEST.uiSize;
+FOR i:=0 TO tempRequest.uiSize DO
+	tempRequest.aRequest[i]:=Constants.LOGOUT_REQUEST.aRequest[i];
+END_FOR
+
+tempRequest.aRequest[4]:=bAddressCalculated;
+
+funGetRawFrameFromRequest(typRequest:=tempRequest,pOutPut:=ADR(aRawData) );
+wCRC:=funCRC_DLMS(pData:=ADR(aRawData) , uiDataLenght:=tempRequest.uiSize-4 );
+tempRequest.aRequest[tempRequest.uiSize-3]:=funGetMsbFromWord(wInput:= wCRC);
+tempRequest.aRequest[tempRequest.uiSize-2]:=funGetLsbFromWord(wInput:= wCRC);
+
+mGetLogOutRequest:=tempRequest;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mClearRxBuffer" ObjectId="8b179c52-c15c-40e4-a766-b27c652d9d93">
+                      <interface>
+                        <returnType>
+                          <BOOL />
+                        </returnType>
+                        <localVars>
+                          <variable name="iterator">
+                            <type>
+                              <UINT />
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">FOR iterator:=0 TO Constants.MAX_RESPONSE_SIZE DO
+	RxBuffer[iterator]:=0;
+END_FOR
+udiRxIndex:=0;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mSwapBytesInDword" ObjectId="b24a5553-afa1-489d-bdef-327e01b2c8c6">
+                      <interface>
+                        <returnType>
+                          <DWORD />
+                        </returnType>
+                        <inputVars>
+                          <variable name="pDword">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <array>
+                                    <dimension lower="0" upper="3" />
+                                    <baseType>
+                                      <BYTE />
+                                    </baseType>
+                                  </array>
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="tab">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="4" />
+                                <baseType>
+                                  <BYTE />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="pPoint">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <DWORD />
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <INT />
+                            </type>
+                          </variable>
+                        </localVars>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">pPoint:=ADR(tab);
+FOR i:=0 TO 3 DO
+	tab[i]:=pDword^[3-i];
+END_FOR
+mSwapBytesInDword:=pPoint^;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mSwapBytesInWord" ObjectId="0ca0c9db-da6d-43db-85e0-680095c1d2f3">
+                      <interface>
+                        <returnType>
+                          <WORD />
+                        </returnType>
+                        <inputVars>
+                          <variable name="pDword">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <array>
+                                    <dimension lower="0" upper="1" />
+                                    <baseType>
+                                      <BYTE />
+                                    </baseType>
+                                  </array>
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="tab">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="1" />
+                                <baseType>
+                                  <BYTE />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="pPoint">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <INT />
+                            </type>
+                          </variable>
+                        </localVars>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">pPoint:=ADR(tab);
+FOR i:=0 TO 1 DO
+	tab[i]:=pDword^[1-i];
+END_FOR
+mSwapBytesInWord:=pPoint^;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mSwapBytesInLword" ObjectId="5a954d76-c619-4f6f-b655-fa4a26923d0d">
+                      <interface>
+                        <returnType>
+                          <LWORD />
+                        </returnType>
+                        <inputVars>
+                          <variable name="pDword">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <array>
+                                    <dimension lower="0" upper="7" />
+                                    <baseType>
+                                      <BYTE />
+                                    </baseType>
+                                  </array>
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="tab">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="7" />
+                                <baseType>
+                                  <BYTE />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="pPoint">
+                            <type>
+                              <pointer>
+                                <baseType>
+                                  <LWORD />
+                                </baseType>
+                              </pointer>
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <INT />
+                            </type>
+                          </variable>
+                        </localVars>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">pPoint:=ADR(tab);
+FOR i:=0 TO 7 DO
+	tab[i]:=pDword^[7-i];
+END_FOR
+mSwapBytesInLword:=pPoint^;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="mGetObisDataRequest" ObjectId="6d494baa-bb77-4978-a802-e1406c53d711">
+                      <interface>
+                        <returnType>
+                          <derived name="typRequest" />
+                        </returnType>
+                        <inputVars>
+                          <variable name="sampleRequest">
+                            <type>
+                              <derived name="typRequest" />
+                            </type>
+                          </variable>
+                          <variable name="sObis">
+                            <type>
+                              <string />
+                            </type>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="tempRequest">
+                            <type>
+                              <derived name="typRequest" />
+                            </type>
+                          </variable>
+                          <variable name="i">
+                            <type>
+                              <UINT />
+                            </type>
+                          </variable>
+                          <variable name="aRawData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="aObis">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="5" />
+                                <baseType>
+                                  <BYTE />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="aHeaderData">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="5" />
+                                <baseType>
+                                  <WORD />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="wHeaderCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                          <variable name="wCRC">
+                            <type>
+                              <WORD />
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">tempRequest.uiSize:=sampleRequest.uiSize;
+FOR i:=0 TO tempRequest.uiSize DO
+	tempRequest.aRequest[i]:=sampleRequest.aRequest[i];
+END_FOR
+
+//typRequest.aRequest[3]:=aAddressBytes[0];
+tempRequest.aRequest[4]:=bAddressCalculated;
+tempRequest.aRequest[6]:=Constants.SEQUENCE_NUMBERS[iSequence];
+FOR i:=1 TO 6 DO
+	aHeaderData[i-1]:=tempRequest.aRequest[i];
+END_FOR
+wHeaderCRC:=funCRC_DLMS(pData:=ADR(aHeaderData) , uiDataLenght:=6 );
+tempRequest.aRequest[7]:=funGetMsbFromWord(wInput:= wHeaderCRC);
+tempRequest.aRequest[8]:=funGetLsbFromWord(wInput:= wHeaderCRC);
+// 17 to 22 &gt;&gt; OBIS code
+aObis:=privConvertObisStringToArray(sObisCode:=sObis );
+FOR i:=17 TO 22 DO
+	tempRequest.aRequest[i]:=aObis[i-17];
+END_FOR
+
+
+funGetRawFrameFromRequest(typRequest:=tempRequest,pOutPut:=ADR(aRawData) );
+wCRC:=funCRC_DLMS(pData:=ADR(aRawData) , uiDataLenght:=tempRequest.uiSize-4 );
+tempRequest.aRequest[tempRequest.uiSize-3]:=funGetMsbFromWord(wInput:= wCRC);
+tempRequest.aRequest[tempRequest.uiSize-2]:=funGetLsbFromWord(wInput:= wCRC);
+iSequence:=iSequence+1;
+IF iSequence=8 THEN
+	iSequence:=0;
+END_IF
+mGetObisDataRequest:=tempRequest;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/method" handleUnknown="implementation">
+                    <Method name="privConvertObisStringToArray" ObjectId="c935142e-6d86-4c9c-a9ee-3e723bbd945f">
+                      <interface>
+                        <returnType>
+                          <array>
+                            <dimension lower="0" upper="5" />
+                            <baseType>
+                              <BYTE />
+                            </baseType>
+                          </array>
+                        </returnType>
+                        <inputVars>
+                          <variable name="sObisCode">
+                            <type>
+                              <string length="80" />
+                            </type>
+                          </variable>
+                        </inputVars>
+                        <localVars>
+                          <variable name="_aObisCode">
+                            <type>
+                              <array>
+                                <dimension lower="0" upper="5" />
+                                <baseType>
+                                  <BYTE />
+                                </baseType>
+                              </array>
+                            </type>
+                          </variable>
+                          <variable name="_iCnt">
+                            <type>
+                              <INT />
+                            </type>
+                          </variable>
+                          <variable name="_iPosition">
+                            <type>
+                              <INT />
+                            </type>
+                          </variable>
+                        </localVars>
+                        <addData>
+                          <data name="http://www.3s-software.com/plcopenxml/accessmodifiers" handleUnknown="implementation">
+                            <AccessModifiers Private="true" />
+                          </data>
+                        </addData>
+                      </interface>
+                      <body>
+                        <ST>
+                          <xhtml xmlns="http://www.w3.org/1999/xhtml">FOR _iCnt := 0 TO 5 DO
+	_iPosition := FIND(sObisCode, '.');
+	
+	IF _iPosition = 0 THEN 
+		_aObisCode[_iCnt] := STRING_TO_BYTE(LEFT(sObisCode, len(sObisCode)));
+	ELSE
+		_aObisCode[_iCnt] := STRING_TO_BYTE(LEFT(sObisCode, _iPosition));
+	END_IF
+
+	sObisCode := DELETE(sObisCode,_iPosition ,1);
+END_FOR
+
+privConvertObisStringToArray := _aObisCode;</xhtml>
+                        </ST>
+                      </body>
+                      <addData />
+                    </Method>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b77d7fca-4f65-4c8b-9eb7-90afef927f72</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="TEST_PRG" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="dlmsMaster">
+                      <type>
+                        <derived name="fbDlmsEasy" />
+                      </type>
+                    </variable>
+                    <variable name="myComportLogger">
+                      <type>
+                        <derived name="FbComportLogger" />
+                      </type>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/inputassignments" handleUnknown="implementation">
+                          <InputAssignments>
+                            <InputAssignment>
+                              <Value>'ComLogger'</Value>
+                            </InputAssignment>
+                            <InputAssignment>
+                              <Value>(eLogChannel.IDE OR eLogChannel.SYSLOG)</Value>
+                            </InputAssignment>
+                          </InputAssignments>
+                        </data>
+                      </addData>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">myComportLogger( I_Port := COM1 ); // register the logger for the given com port
+dlmsMaster(
+	xOpen:=true , 
+	bAddress:=1,
+	sPassword:='12345678',
+	I_Port:=COM1 ,aObisCOdes:=gvl.aObisCodes);
+	
+gvl.dwPmaxImport := 			dlmsMaster.aValues[0].dwVal;
+gvl.dwActivePowerImport := 		dlmsMaster.aValues[1].dwVal;
+gvl.lwActiveEnergyImport := 	dlmsMaster.aValues[2].lwVal;
+gvl.dwPmaxExport := 			dlmsMaster.aValues[3].dwVal;
+gvl.dwActivePowerExport := 		dlmsMaster.aValues[4].dwVal;
+gvl.lwActiveEnergyExport := 	dlmsMaster.aValues[5].lwVal;
+gvl.dwReactivePowerImport := 	dlmsMaster.aValues[6].dwVal;
+gvl.lwReactiveEnergyImport := 	dlmsMaster.aValues[7].lwVal;
+gvl.dwReactivePowerExport := 	dlmsMaster.aValues[8].dwVal;
+gvl.lwReactiveEnergyExport := 	dlmsMaster.aValues[9].lwVal;
+gvl.wCosFi := 					dlmsMaster.aValues[10].wVal;
+gvl.wFreq := 					dlmsMaster.aValues[11].wVal;
+gvl.dwIL1 := 					dlmsMaster.aValues[12].dwVal;
+gvl.dwUL1 := 					dlmsMaster.aValues[13].dwVal;
+gvl.dwIL2 := 					dlmsMaster.aValues[14].dwVal;
+gvl.dwUL2 := 					dlmsMaster.aValues[15].dwVal;
+gvl.dwIL3 := 					dlmsMaster.aValues[16].dwVal;
+gvl.dwUL3 := 					dlmsMaster.aValues[17].dwVal;
+gvl.dwI0 := 					dlmsMaster.aValues[18].dwVal;
+	
+	</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>67ec5731-57cf-4291-b441-009c28d07cb4</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funConvertBytesToWords" pouType="function">
+                <interface>
+                  <returnType>
+                    <BOOL />
+                  </returnType>
+                  <inputVars>
+                    <variable name="aDataFrame">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="pOutPut">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                              <baseType>
+                                <WORD />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="aDataFrameTemp">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="i">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FOR i:=0 TO Constants.MAX_REQUEST_SIZE DO
+	pOutPut^[i]:=BYTE_TO_WORD(aDataFrame[i]);
+END_FOR
+//funConvertBytesToWords:=aDataFrameTemp;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6f58fe82-c723-4d0d-8452-db014a699613</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funCRC_DLMS" pouType="function">
+                <interface>
+                  <returnType>
+                    <WORD />
+                  </returnType>
+                  <inputVars>
+                    <variable name="pData">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="uiDataLenght">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paData">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                              <baseType>
+                                <WORD />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="iCounter">
+                      <type>
+                        <INT />
+                      </type>
+                    </variable>
+                    <variable name="wInitValue">
+                      <type>
+                        <WORD />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="Constants.CRC_INIT_VAUE" />
+                      </initialValue>
+                    </variable>
+                    <variable name="wOut">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">IF uiDataLenght&gt;Constants.MAX_REQUEST_SIZE OR uiDataLenght=0 THEN
+	funCRC_DLMS:=0;
+ELSE
+	paData:=pData;
+	WHILE iCounter&lt;uiDataLenght DO
+		wInitValue:=funHDLC_CRC(ADR(Constants.CRC_TABLE),wInitValue,ADR(paData^[iCounter]));
+		iCounter:=iCounter+1;
+	END_WHILE
+	wOut:=wInitValue XOR 16#FFFF;
+	funCRC_DLMS:=funSwapBytes(wInput:=wOut);
+END_IF
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>cb6efe0e-1538-4263-b72d-2ec18828de64</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funGetLsbFromWord" pouType="function">
+                <interface>
+                  <returnType>
+                    <BYTE />
+                  </returnType>
+                  <inputVars>
+                    <variable name="wInput">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paBytes">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="1" />
+                              <baseType>
+                                <BYTE />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">paBytes:=ADR(wInput);
+funGetLsbFromWord:=paBytes^[0];
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>58addb5f-a1f7-4353-8316-3f7d0f6c176a</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funGetMsbFromWord" pouType="function">
+                <interface>
+                  <returnType>
+                    <BYTE />
+                  </returnType>
+                  <inputVars>
+                    <variable name="wInput">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paBytes">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="1" />
+                              <baseType>
+                                <BYTE />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">paBytes:=ADR(wInput);
+funGetMsbFromWord:=paBytes^[1];
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>76b37ebf-20e7-4c8f-9796-b2269fc11311</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funHDLC_CRC" pouType="function">
+                <interface>
+                  <returnType>
+                    <WORD />
+                  </returnType>
+                  <inputVars>
+                    <variable name="pCRC_table">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="255" />
+                              <baseType>
+                                <WORD />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="wInitValue">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                    <variable name="pData">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="tempIntermediateCRCWord">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                    <variable name="wOut">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">tempIntermediateCRCWord:=pCRC_table^[WORD_TO_BYTE(pData^) XOR funGetLsbFromWord(wInput:=wInitValue)];
+funSetMsbInWord(pWord:= ADR(wOut), bByte:=funGetMsbFromWord(wInput:=tempIntermediateCRCWord) );
+funSetLsbInWord(pWord:= ADR(wOut), bByte:=funGetLsbFromWord(wInput:=tempIntermediateCRCWord) XOR funGetMsbFromWord(wInput:=wInitValue) );
+funHDLC_CRC:=wOut;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>e15b2344-7679-4cc5-84f0-ec5ccc74fcb8</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funSetLsbInWord" pouType="function">
+                <interface>
+                  <returnType>
+                    <BOOL />
+                  </returnType>
+                  <inputVars>
+                    <variable name="pWord">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="bByte">
+                      <type>
+                        <BYTE />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paBytes">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="1" />
+                              <baseType>
+                                <BYTE />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">paBytes:=pWord;
+paBytes^[0]:=bByte;
+funSetLsbInWord:=TRUE;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>e5f83dc7-3a03-4730-bb7f-b3f016c95e84</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funSetMsbInWord" pouType="function">
+                <interface>
+                  <returnType>
+                    <BOOL />
+                  </returnType>
+                  <inputVars>
+                    <variable name="pWord">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="bByte">
+                      <type>
+                        <BYTE />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paBytes">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="1" />
+                              <baseType>
+                                <BYTE />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">paBytes:=pWord;
+paBytes^[1]:=bByte;
+funSetMsbInWord:=TRUE;
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>99669dfa-e5c2-4d5b-80cd-1e814e2e11bc</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funSwapBytes" pouType="function">
+                <interface>
+                  <returnType>
+                    <WORD />
+                  </returnType>
+                  <inputVars>
+                    <variable name="wInput">
+                      <type>
+                        <WORD />
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="paArray">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="1" />
+                              <baseType>
+                                <BYTE />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                    <variable name="bTemp">
+                      <type>
+                        <BYTE />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">paArray:=ADR(wInput);
+bTemp:=paArray^[0];
+paArray^[0]:=paArray^[1];
+paArray^[1]:=bTemp;
+funSwapBytes:=winput;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>48c2b6a3-dd7b-47ad-9b19-5cd6d0cc49c5</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funConvertWordsToBytes" pouType="function">
+                <interface>
+                  <returnType>
+                    <array>
+                      <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                      <baseType>
+                        <BYTE />
+                      </baseType>
+                    </array>
+                  </returnType>
+                  <inputVars>
+                    <variable name="aDataFrame">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                          <baseType>
+                            <WORD />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="aDataFrameTemp">
+                      <type>
+                        <array>
+                          <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                          <baseType>
+                            <BYTE />
+                          </baseType>
+                        </array>
+                      </type>
+                    </variable>
+                    <variable name="i">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FOR i:=0 TO Constants.MAX_REQUEST_SIZE DO
+	aDataFrameTemp[i]:=WORD_TO_BYTE(aDataFrame[i]);
+END_FOR
+funConvertWordsToBytes:=aDataFrameTemp;</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>eddf300e-d00d-4473-a671-a9de12ecabf8</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="funGetRawFrameFromRequest" pouType="function">
+                <interface>
+                  <returnType>
+                    <BOOL />
+                  </returnType>
+                  <inputVars>
+                    <variable name="typRequest">
+                      <type>
+                        <derived name="typRequest" />
+                      </type>
+                    </variable>
+                    <variable name="pOutput">
+                      <type>
+                        <pointer>
+                          <baseType>
+                            <array>
+                              <dimension lower="0" upper="Constants.MAX_REQUEST_SIZE" />
+                              <baseType>
+                                <WORD />
+                              </baseType>
+                            </array>
+                          </baseType>
+                        </pointer>
+                      </type>
+                    </variable>
+                  </inputVars>
+                  <localVars>
+                    <variable name="i">
+                      <type>
+                        <UINT />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <ST>
+                    <xhtml xmlns="http://www.w3.org/1999/xhtml">FOR i:=1TO typrequest.uiSize-3 DO
+	pOutput^[i-1]:=typrequest.aRequest[i];
+END_FOR
+
+</xhtml>
+                  </ST>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>092bec93-c7e7-45a2-bd70-0736a622df8a</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
+              <Libraries>
+                <Library Name="#Standard" Namespace="Standard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="Standard, * (System)" />
+                <Library Name="#WagoAppCom" Namespace="WagoAppCom" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="WagoAppCom, * (WAGO)" />
+                <Library Name="#WagoSysLog" Namespace="WagoSysLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="WagoSysLog, * (WAGO)" />
+                <Library Name="#WagoAppTime" Namespace="WagoAppTime" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="false" LinkAllContent="false" DefaultResolution="WagoAppTime, * (WAGO)" />
+                <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.17.0 (System)" />
+                <Library Name="#3SLicense" Namespace="_3S_LICENSE" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="3SLicense, 0.0.0.0 (3S - Smart Software Solutions GmbH)" ResolverGuid="97c3b452-d9fa-4ac2-9d0c-3d420aa6d95b" />
+                <Library Name="#WagoSysDRM" Namespace="WagoSysDRM" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="WagoSysDRM, 1.0.3.4 (WAGO)" />
+                <Library Name="#WagoSysStandard" Namespace="WagoSysStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="WagoSysStandard, * (WAGO)" />
+                <Library Name="#WagoAppProcessorLoad" Namespace="WagoAppProcessorLoad" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="WagoAppProcessorLoad, * (WAGO)" />
+                <Library Name="#WagoSysKbusTerminalControl" Namespace="WagoSysKbusTerminalControl" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="WagoSysKbusTerminalControl, 2.3.5.0 (WAGO)" />
+                <Library Name="#WagoSysComInternal" Namespace="WagoSysCom_Internal" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="WagoSysCom_Internal_PFC, 1.0.2.7 (WAGO)" />
+                <Library Name="#BreakpointLogging" Namespace="BPLog" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="false" DefaultResolution="Breakpoint Logging Functions, * (3S - Smart Software Solutions GmbH)" />
+                <PlaceholderRedirections>
+                  <PlaceholderRedirection Placeholder="WagoAppCom" Redirection="WagoAppCom, 1.7.1.2 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoAppString" Redirection="WagoAppString, 1.6.3.4 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="Standard" Redirection="Standard, 3.5.18.0 (System)" />
+                  <PlaceholderRedirection Placeholder="WagoSysErrorBase" Redirection="WagoSysErrorBase, 1.6.2.6 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoAppTime" Redirection="WagoAppTime, 1.7.3.5 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysStandard" Redirection="WagoSysStandard, 1.6.1.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoTypesErrorBase" Redirection="WagoTypesErrorBase, 1.6.2.1 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysUtils" Redirection="WagoSysUtils, 1.5.3.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoTypesCom" Redirection="WagoTypesCom, 1.6.2.3 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoAppProcessorLoad" Redirection="WagoAppProcessorLoad, 2.0.1.3 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoTypesLog" Redirection="WagoTypesLog, 1.0.2.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysTypedefs_Pointer" Redirection="WagoSysTypedefs_Pointer, 1.0.2.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoTypesCommon" Redirection="WagoTypesCommon, 1.6.0.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysPlainMem" Redirection="WagoSysPlainMem, 1.5.3.1 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysFifo" Redirection="WagoSysFifo, 1.6.1.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysLog" Redirection="WagoSysLog, 1.0.2.5 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysVirtualBuffer" Redirection="WagoSysVirtualBuffer, 1.6.1.0 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoTypesProcessorLoad" Redirection="WagoTypesProcessorLoad, 1.0.1.1 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysBehaviourModels" Redirection="WagoSysBehaviourModels, 1.6.3.1 (WAGO)" />
+                  <PlaceholderRedirection Placeholder="WagoSysString" Redirection="WagoSysString, 1.6.1.1 (WAGO)" />
+                </PlaceholderRedirections>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>6a795107-c159-4e94-9494-0cbd46f64284</ObjectId>
+                  </data>
+                </addData>
+              </Libraries>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+              <ObjectId>8a9fca54-e132-444d-8921-5218bedeeb1e</ObjectId>
+            </data>
+          </addData>
+        </resource>
+        <addData>
+          <data name="Device" handleUnknown="discard">
+            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="">
+              <DeviceType>
+                <DeviceIdentification>
+                  <Type>4096</Type>
+                  <Id>1006 1214</Id>
+                  <Version>6.4.6.10</Version>
+                </DeviceIdentification>
+                <Connector moduleType="32777" interface="Wago.LocalBus" connectorId="1">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="32779" interface="Wago.Serial" connectorId="2">
+                  <HostParameterSet />
+                </Connector>
+                <Connector moduleType="256" interface="Common.PCI" connectorId="3">
+                  <HostParameterSet />
+                </Connector>
+                <DeviceParameterSet>
+                  <Parameter ParameterId="10001000" type="std:DWORD" IndexInDevDesc="0">
+                    <Attributes onlineaccess="read" />
+                    <Value name="_x0031_0001000" visiblename="Processor Load Lower Limit" onlineaccess="read">80</Value>
+                    <Name>Processor Load Lower Limit</Name>
+                  </Parameter>
+                  <Parameter ParameterId="10001001" type="std:DWORD" IndexInDevDesc="1">
+                    <Attributes onlineaccess="read" />
+                    <Value name="_x0031_0001001" visiblename="Processor Load Upper Limit" onlineaccess="read">90</Value>
+                    <Name>Processor Load Upper Limit</Name>
+                  </Parameter>
+                  <Parameter ParameterId="10001002" type="std:DWORD" IndexInDevDesc="2">
+                    <Attributes onlineaccess="read" />
+                    <Value name="_x0031_0001002" visiblename="Processor Load Processor Share" onlineaccess="read">90</Value>
+                    <Name>Processor Load Processor Share</Name>
+                  </Parameter>
+                  <Parameter ParameterId="10001010" type="std:bool" IndexInDevDesc="3">
+                    <Attributes onlineaccess="read" />
+                    <Value name="_x0031_0001010" visiblename="Processor Load Should Throw ProcessorLoadWatchdog_Exception" onlineaccess="read">FALSE</Value>
+                    <Name>Processor Load Should Throw ProcessorLoadWatchdog_Exception</Name>
+                  </Parameter>
+                </DeviceParameterSet>
+              </DeviceType>
+            </Device>
+          </data>
+          <data name="configurations" handleUnknown="discard">
+            <configurations>
+              <configuration name="Kbus">
+                <addData>
+                  <data name="Device" handleUnknown="discard">
+                    <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" fixedIndex="0" xmlns="">
+                      <DeviceType>
+                        <DeviceIdentification>
+                          <Type>32778</Type>
+                          <Id>Wago 750-Series Local Bus Interface</Id>
+                          <Version>2.1.0.1</Version>
+                        </DeviceIdentification>
+                        <Connector moduleType="32778" role="child" interface="Wago.LocalBus" connectorId="0">
+                          <HostParameterSet>
+                            <Parameter ParameterId="41" type="std:UDINT" IndexInDevDesc="0">
+                              <Attributes offlineaccess="none" onlineaccess="read" />
+                              <Value name="_x0034_1" visiblename="TCM control" offlineaccess="none" onlineaccess="read" desc="0: disable / TCM version (16777216 = 01.00.00.00) enable">16777216</Value>
+                              <Name>TCM control</Name>
+                              <Description>0: disable / TCM version (16777216 = 01.00.00.00) enable</Description>
+                            </Parameter>
+                            <Parameter ParameterId="128" type="local:kbus.cycle_time" IndexInDevDesc="1">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_28" visiblename="k-bus cycle time" onlineaccess="read" desc="cycle time in [ms]">10</Value>
+                              <Name>k-bus cycle time</Name>
+                              <Description>cycle time in [ms]</Description>
+                            </Parameter>
+                            <Parameter ParameterId="129" type="local:kbus.event_ctrl" IndexInDevDesc="2">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_29" visiblename="k-bus event control 1" onlineaccess="read" desc="cycle offset and cycle number">
+                                <Element name="offset" visiblename="offset" desc="offset in number of cycles">0</Element>
+                                <Element name="cycle_no" visiblename="cycle number" desc="cycle number (disable event with zero)">2</Element>
+                              </Value>
+                              <Name>k-bus event control 1</Name>
+                              <Description>cycle offset and cycle number</Description>
+                            </Parameter>
+                            <Parameter ParameterId="130" type="local:kbus.event_ctrl" IndexInDevDesc="3">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_30" visiblename="k-bus event control 2" onlineaccess="read" desc="cycle offset and cycle number">
+                                <Element name="offset" visiblename="offset" desc="offset in number of cycles">1</Element>
+                                <Element name="cycle_no" visiblename="cycle number" desc="cycle number (disable event with zero)">4</Element>
+                              </Value>
+                              <Name>k-bus event control 2</Name>
+                              <Description>cycle offset and cycle number</Description>
+                            </Parameter>
+                            <Parameter ParameterId="131" type="local:kbus.event_ctrl" IndexInDevDesc="4">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_31" visiblename="k-bus event control 3" onlineaccess="read" desc="cycle offset and cycle number">
+                                <Element name="offset" visiblename="offset" desc="offset in number of cycles">3</Element>
+                                <Element name="cycle_no" visiblename="cycle number" desc="cycle number (disable event with zero)">8</Element>
+                              </Value>
+                              <Name>k-bus event control 3</Name>
+                              <Description>cycle offset and cycle number</Description>
+                            </Parameter>
+                            <Parameter ParameterId="132" type="local:kbus.event_ctrl" IndexInDevDesc="5">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_32" visiblename="k-bus event control 4" onlineaccess="read" desc="cycle offset and cycle number">
+                                <Element name="offset" visiblename="offset" desc="offset in number of cycles">7</Element>
+                                <Element name="cycle_no" visiblename="cycle number" desc="cycle number (disable event with zero)">16</Element>
+                              </Value>
+                              <Name>k-bus event control 4</Name>
+                              <Description>cycle offset and cycle number</Description>
+                            </Parameter>
+                            <Parameter ParameterId="150" type="std:BOOL" IndexInDevDesc="6">
+                              <Attributes onlineaccess="read" />
+                              <Value name="_x0031_50" visiblename="program start interlock" onlineaccess="read" desc="locks on configuration error">TRUE</Value>
+                              <Name>program start interlock</Name>
+                              <Description>locks on configuration error</Description>
+                            </Parameter>
+                            <Parameter ParameterId="83886080" type="local:kbus.diag" IndexInDevDesc="7">
+                              <Attributes channel="input" offlineaccess="read" onlineaccess="read" />
+                              <Value name="_x0038_3886080" visiblename="K-BUS diagnostics" offlineaccess="read" onlineaccess="read" desc="K-BUS diagnostics">
+                                <Element name="error" visiblename="K-BUS error" desc="K-BUS general error flag" />
+                              </Value>
+                              <Name>K-BUS diagnostics</Name>
+                              <Description>K-BUS diagnostics</Description>
+                            </Parameter>
+                          </HostParameterSet>
+                        </Connector>
+                        <Connector moduleType="32779" interface="Wago.Kbus" connectorId="1000" hostpath="0">
+                          <HostParameterSet />
+                        </Connector>
+                        <DeviceParameterSet />
+                      </DeviceType>
+                    </Device>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>b2d381e7-289e-4070-b55e-65259e717c3e</ObjectId>
+                  </data>
+                </addData>
+              </configuration>
+              <configuration name="Serial">
+                <addData>
+                  <data name="ExplicitConnector" handleUnknown="discard">
+                    <ExplicitConnector connectorID="2" />
+                  </data>
+                  <data name="configurations" handleUnknown="discard">
+                    <configurations>
+                      <configuration name="COM1">
+                        <addData>
+                          <data name="Device" handleUnknown="discard">
+                            <Device xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" fixedIndex="0" xmlns="">
+                              <DeviceType>
+                                <DeviceIdentification>
+                                  <Type>32780</Type>
+                                  <Id>1006 0111</Id>
+                                  <Version>0.0.0.19</Version>
+                                </DeviceIdentification>
+                                <Connector moduleType="32781" role="child" interface="Wago.Serial" connectorId="0">
+                                  <HostParameterSet />
+                                </Connector>
+                                <DeviceParameterSet />
+                              </DeviceType>
+                            </Device>
+                          </data>
+                          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                            <ObjectId>de4ca6b7-8d9f-44b5-9f61-56a3d8e36e26</ObjectId>
+                          </data>
+                        </addData>
+                      </configuration>
+                    </configurations>
+                  </data>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ee6a71b7-de85-4fd5-9952-5a550624f98c</ObjectId>
+                  </data>
+                </addData>
+              </configuration>
+            </configurations>
+          </data>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>a6d90c78-6ec6-4f07-8844-bfd0e299f58e</ObjectId>
+          </data>
+        </addData>
+      </configuration>
+    </configurations>
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="Device" ObjectId="a6d90c78-6ec6-4f07-8844-bfd0e299f58e">
+          <Object Name="Application" ObjectId="8a9fca54-e132-444d-8921-5218bedeeb1e">
+            <Object Name="Library Manager" ObjectId="6a795107-c159-4e94-9494-0cbd46f64284" />
+            <Folder Name="020_POUs">
+              <Folder Name="99_Internal">
+                <Folder Name="CRC">
+                  <Object Name="funCRC_DLMS" ObjectId="cb6efe0e-1538-4263-b72d-2ec18828de64" />
+                  <Object Name="funHDLC_CRC" ObjectId="e15b2344-7679-4cc5-84f0-ec5ccc74fcb8" />
+                </Folder>
+                <Folder Name="Binary_Manipulation">
+                  <Object Name="funConvertBytesToWords" ObjectId="6f58fe82-c723-4d0d-8452-db014a699613" />
+                  <Object Name="funGetLsbFromWord" ObjectId="58addb5f-a1f7-4353-8316-3f7d0f6c176a" />
+                  <Object Name="funGetMsbFromWord" ObjectId="76b37ebf-20e7-4c8f-9796-b2269fc11311" />
+                  <Object Name="funSetLsbInWord" ObjectId="e5f83dc7-3a03-4730-bb7f-b3f016c95e84" />
+                  <Object Name="funSetMsbInWord" ObjectId="99669dfa-e5c2-4d5b-80cd-1e814e2e11bc" />
+                  <Object Name="funSwapBytes" ObjectId="48c2b6a3-dd7b-47ad-9b19-5cd6d0cc49c5" />
+                  <Object Name="funConvertWordsToBytes" ObjectId="eddf300e-d00d-4473-a671-a9de12ecabf8" />
+                </Folder>
+                <Folder Name="DLMS_Specific">
+                  <Object Name="funGetRawFrameFromRequest" ObjectId="092bec93-c7e7-45a2-bd70-0736a622df8a" />
+                </Folder>
+              </Folder>
+              <Object Name="fbDlmsEasy" ObjectId="b77d7fca-4f65-4c8b-9eb7-90afef927f72">
+                <Folder Name="99_Private">
+                  <Object Name="mGetInitRequest" ObjectId="fef4b85d-a935-4d68-a8cb-5c032229dc82" />
+                  <Object Name="mGetPasswordRequest" ObjectId="8d16b0a2-5d76-46d1-8d9b-48ad3113dcbd" />
+                  <Object Name="mGetLogOutRequest" ObjectId="7e9dd3a3-5db7-49e3-9978-752fd6a6cfac" />
+                  <Object Name="mClearRxBuffer" ObjectId="8b179c52-c15c-40e4-a766-b27c652d9d93" />
+                  <Object Name="mGetObisDataRequest" ObjectId="6d494baa-bb77-4978-a802-e1406c53d711" />
+                  <Object Name="privConvertObisStringToArray" ObjectId="c935142e-6d86-4c9c-a9ee-3e723bbd945f" />
+                </Folder>
+                <Object Name="mSwapBytesInDword" ObjectId="b24a5553-afa1-489d-bdef-327e01b2c8c6" />
+                <Object Name="mSwapBytesInWord" ObjectId="0ca0c9db-da6d-43db-85e0-680095c1d2f3" />
+                <Object Name="mSwapBytesInLword" ObjectId="5a954d76-c619-4f6f-b655-fa4a26923d0d" />
+                <Folder Name="10_Actions">
+                  <Object Name="actSendRequest" ObjectId="7f470891-947e-49a4-a732-423e98d432db" />
+                  <Object Name="actSerialMaster" ObjectId="bad0f90d-ffe5-4a61-a1dd-d05cf0280b32" />
+                  <Object Name="actWaitForDummyResponse" ObjectId="87ea5df1-92ce-4be9-a3d8-3798d8185faa" />
+                  <Object Name="actInit" ObjectId="6fcca8e3-e571-4dde-bbec-ef7ac45a78c9" />
+                  <Object Name="actCalculateAddressByte" ObjectId="3e487d3c-e1dc-43cf-9a6b-ff8776d61ac9" />
+                  <Object Name="actGenerateRequests" ObjectId="7ad986e8-caac-4c4f-9116-094ddd18f615" />
+                </Folder>
+              </Object>
+            </Folder>
+            <Object Name="MainTask" ObjectId="72b5cee4-d4fb-4195-9933-f0d591db464f" />
+            <Object Name="TEST_PRG" ObjectId="67ec5731-57cf-4291-b441-009c28d07cb4" />
+            <Folder Name="030_DataTypes">
+              <Object Name="typRequest" ObjectId="ada2431e-604b-4a83-9e94-38df1f1b5f1c" />
+              <Object Name="typValue" ObjectId="6939bed5-5e21-4511-b227-86e1ce141d0f" />
+              <Object Name="eDataType" ObjectId="ecd25a4a-864f-46a9-9173-fe710ffa048b" />
+            </Folder>
+            <Folder Name="050_GlobalVariables">
+              <Object Name="Constants" ObjectId="cd010727-6df8-4490-89ed-bb543038b62e" />
+              <Object Name="GVL" ObjectId="3fd544c5-90ec-4537-ba48-b5766b81ca0d" />
+            </Folder>
+          </Object>
+          <Object Name="Kbus" ObjectId="b2d381e7-289e-4070-b55e-65259e717c3e" />
+          <Object Name="Serial" ObjectId="ee6a71b7-de85-4fd5-9952-5a550624f98c">
+            <Object Name="COM1" ObjectId="de4ca6b7-8d9f-44b5-9f61-56a3d8e36e26" />
+          </Object>
+        </Object>
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
